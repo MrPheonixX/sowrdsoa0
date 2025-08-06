@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <title>MrPheonixX Team</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <div id="app-container">
+    <h1>مرحبًا بك في MrPheonixX Team</h1>
+    <p>تصفح روايات Sword Art Online باللغة العربية.</p>
+  </div>
+</body>
+</html>
+function detectAdBlock() {
+  const bait = document.createElement("div");
+  bait.className = "adsbox";
+  bait.style.position = "absolute";
+  bait.style.height = "1px";
+  bait.style.width = "1px";
+  bait.style.top = "-1000px";
+  document.body.appendChild(bait);
+
+  setTimeout(() => {
+    const detected = getComputedStyle(bait).display === "none" || bait.offsetHeight === 0;
+    if (detected) {
+      document.body.innerHTML = `
+        <div style="text-align:center; font-size:1.5rem; padding:2rem;">
+          🚫 الرجاء تعطيل مانع الإعلانات لعرض الموقع<br><br>
+          <small>قد يكون لديك برنامج حماية يعتبر بعض الأشياء إعلانات.</small>
+        </div>
+      `;
+    }
+    document.body.removeChild(bait);
+  }, 100);
+}
+
+window.addEventListener("load", detectAdBlock);
